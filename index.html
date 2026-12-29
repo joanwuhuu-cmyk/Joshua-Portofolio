@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080606" />
+    <meta name="color-scheme" content="dark" />
+    <title>Joshua - Data Analyst &amp; Visual Creator</title>
+    <meta
+      name="description"
+      content="Portfolio of Joshua, data analyst and visual creator. Projects, skills, and contact."
+    />
+    <meta property="og:title" content="Joshua - Data Analyst &amp; Visual Creator" />
+    <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Urutan penting: aturan di file bawah menimpa yang di atas -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/sections/hero.css" />
+    <link rel="stylesheet" href="css/sections/projects.css" />
+    <link rel="stylesheet" href="css/sections/about.css" />
+    <link rel="stylesheet" href="css/sections/experience.css" />
+    <link rel="stylesheet" href="css/sections/education.css" />
+    <link rel="stylesheet" href="css/sections/contact.css" />
+    <link rel="stylesheet" href="css/effects/background.css" />
+    <link rel="stylesheet" href="css/effects/transitions.css" />
+    <link rel="stylesheet" href="css/effects/scrollbar.css" />
+    <link rel="stylesheet" href="css/effects/cursor.css" />
+  </head>
+  <body>
+    <div class="orbs" aria-hidden="true"></div>
+    <div id="barw"><div id="bar"></div></div>
+    <div id="glow" aria-hidden="true"></div>
+    <div class="name-glow" id="nglow" aria-hidden="true"></div>
+    <div id="cur" aria-hidden="true"
+      ><i class="cur-trail"></i><i class="cur-halo"></i><i class="cur-ring"></i><i class="cur-ring"></i
+      ><i class="cur-disc"></i
+    ></div>
+    <div class="cur-rip" id="curRip" aria-hidden="true"><i></i><i></i></div>
+    <div
+      id="scroll-lens"
+      role="scrollbar"
+      aria-orientation="vertical"
+      aria-label="Scroll page"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      tabindex="0"
+    ></div>
+
+    <header class="top"
+      ><div class="wrap">
+        <a class="brand" href="#top" aria-label="Joshua, back to top"
+          ><svg viewBox="169 242 1259 504" aria-hidden="true"><path d="M436 242H1415Q1105 460 796 630H1428L1235 746H273Q630 570 987 346H392L169 409Q304 330 436 242Z" /></svg
+        ></a>
+        <div class="navr">
+          <nav class="navl" aria-label="Main navigation"
+            ><a href="#proyek">Projects</a><a href="#tentang">About</a
+            ><a href="#experience">Experience</a><a href="#education">Education</a
+            ><a href="#kontak">Contact</a></nav
+          >
+        </div> </div
+    ></header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <p class="scr" id="scr" aria-hidden="true" data-l="ja"
+              ><span class="scr-l">データアナリスト</span><span class="scr-a">・</span
+              ><span class="scr-r">ビジュアルクリエイター</span></p
+            >
+            <span class="sr" id="scr-sr" lang="ja">データアナリスト・ビジュアルクリエイター</span>
+            <h1 class="name" aria-label="Joshua"
+              ><svg viewBox="99 202 2000 252" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+                <path d="M409.5 222H476V360A94 94 0 0 1 382 454H99L164 404C177 394 188 391 204 391H364.5A45 45 0 0 0 409.5 346Z" />
+                <path d="M584 272H719A85 85 0 0 1 804 357V369A85 85 0 0 1 719 454H584A85 85 0 0 1 499 369V357A85 85 0 0 1 584 272ZM601.5 321A41.5 41.5 0 0 0 601.5 404H700.5A41.5 41.5 0 0 0 700.5 321Z" />
+                <path d="M1107 272L1036 320.5H889.5A9 9 0 0 0 889.5 338.5H1054A57.75 57.75 0 0 1 1054 454H798L851 415.5C862 407 869 404 883 404H1042A10 10 0 0 0 1042 384H876.5A56 56 0 0 1 876.5 272Z" />
+                <path d="M1133.5 202H1194V454H1133.5ZM1208.5 272H1314A88 88 0 0 1 1402 360V454H1342V366.5A38 38 0 0 0 1304 328.5H1208.5Z" />
+                <path d="M1421.5 272H1481.5V364A38 38 0 0 0 1519.5 402H1602A38 38 0 0 0 1640 364V272H1700V369A85 85 0 0 1 1615 454H1506.5A85 85 0 0 1 1421.5 369Z" />
+                <path d="M1736 272H1922C1946 272 1959 277 1971 292L2099 454H2023L1932 337.5C1922 324.5 1914 320.5 1898 320.5H1806ZM1788 338.5H1905L1940 382.5H1802C1788 382.5 1779.5 388 1779.5 396.5C1779.5 401 1783.5 405 1789 405H1946.5L1986 454H1764C1733 454 1715 430 1715 403C1715 371 1742 338.5 1788 338.5Z" />
+              </svg></h1
+            >
+            <div class="cta">
+              <a class="btn mag" href="#proyek">View Projects</a>
+              <div class="socials" aria-label="Contact and social media">
+                <!-- Ubah link di href masing-masing ikon kapan saja -->
+                <a
+                  class="social"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joan86652@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Send an email with Gmail"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                    <path d="m4 7.5 8 6 8-6" /></svg
+                ></a>
+                <a
+                  class="social"
+                  href="https://www.instagram.com/joanvfxx?stkn=cmkwMTgxcWg1cnpu&amp;utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none" /></svg
+                ></a>
+                <a
+                  class="social"
+                  href="https://github.com/joanwuhuu-cmyk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="cue" id="cue" href="#proyek"
+          >Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6" /></svg
+        ></a>
+      </div>
+
+      <section id="proyek"
+        ><div class="wrap">
+          <div class="sec-head"><h2>Selected Projects</h2></div>
+          <div id="list"></div> </div
+      ></section>
+
+      <section id="tentang"
+        ><div class="wrap">
+          <div class="sec-head"
+            ><h2>About Me</h2
+            ><p
+              >I'm Joshua, a data analyst and visual creator who enjoys working with 3D, VFX, photo,
+              and video.</p
+            ></div
+          >
+          <div class="about-grid">
+            <div class="about-left">
+              <div class="about-photo" id="aboutPhoto">
+                <span class="photo-shadow" aria-hidden="true"></span>
+                <div class="photo-frame">
+                  <!-- Foto ada di img/foto-joshua.webp (rasio 4:5); ganti file itu kapan saja. Kalau file belum ada, tampil huruf J. -->
+                  <div class="photo-slot"
+                    ><span aria-hidden="true">J</span
+                    ><img
+                      src="img/foto-joshua.webp"
+                      alt="Photo of Joshua"
+                      width="720"
+                      height="900"
+                      decoding="async"
+                      style="object-position: 50% 20%"
+                  /></div>
+                </div>
+              </div>
+              <div class="about-desc" id="aboutDesc">
+                <p
+                  >Hi! I'm <strong>Joshua Nathan Eluama</strong>, a <strong>Data Analyst</strong> at
+                  <strong>PT Indomarco Prismatama (Indomaret Group)</strong> within the
+                  <strong>Merchandising Division, Strategic Analyst Department</strong>.</p
+                >
+                <p
+                  >I work <strong>end-to-end with retail data</strong>, from extracting data
+                  using <strong>Looker Studio</strong>, <strong>Tableau</strong>, and internal
+                  tools, to processing and analyzing
+                  <strong>sales, stock, store performance, and product data</strong>, turning them
+                  into <strong>actionable business insights</strong> for decision-making.</p
+                >
+              </div>
+            </div>
+            <div class="about-right">
+              <h3 class="skill-title">Skills</h3>
+              <div class="skill-list" id="skills"></div>
+            </div>
+          </div> </div
+      ></section>
+
+      <section id="experience">
+        <div class="exp-track" id="exp-track">
+          <div class="exp-stage" aria-label="Experience">
+            <div class="exp-layout">
+              <h2 class="exp-title">Experience</h2>
+              <div>
+                <div class="exp-list" id="exp-list" role="tablist" aria-label="Work experience">
+                  <i class="exp-lens" id="exp-lens" aria-hidden="true"></i>
+                  <button class="exp-tab" role="tab" id="exp-t0" aria-controls="exp-p0" aria-selected="true">
+                    <img class="exp-logo" data-logo="neraz" alt="" />
+                    <b>PT Neraz Management</b>
+                    <span>Dec 2025 – Apr 2026</span>
+                  </button>
+                  <button class="exp-tab" role="tab" id="exp-t1" aria-controls="exp-p1" aria-selected="false">
+                    <img class="exp-logo" data-logo="indomarco" alt="" />
+                    <b>PT Indomarco Prismatama</b>
+                    <span>Report &amp; Data Analyst</span>
+                  </button>
+                </div>
+                <p class="exp-hint">Drag the card sideways to switch.</p>
+              </div>
+
+              <div class="exp-detail">
+                <article class="exp-job exp-on" id="exp-p0" role="tabpanel" aria-labelledby="exp-t0">
+                  <img class="exp-logo" data-logo="neraz" alt="PT Neraz Management logo" />
+                  <div class="exp-head">
+                    <h3 class="exp-company">PT Neraz Management</h3>
+                    <div class="exp-period">
+                      <span>Dec 2025 – Apr 2026</span>
+                      <span class="exp-badge">Part Time</span>
+                    </div>
+                  </div>
+                  <!-- data-start / data-end: format TAHUN-BULAN, mis. 2025-12. Masih bekerja di sana? isi data-end="now" -->
+                  <div class="exp-span" data-start="2025-12" data-end="2026-04">
+                    <div class="exp-num" hidden><b>0</b><span>months</span></div>
+                    <canvas class="exp-ruler"></canvas>
+                  </div>
+                  <dl class="exp-meta">
+                    <div>
+                      <dt>Role</dt>
+                      <dd>Photobooth &amp; Video 360 Operator</dd>
+                    </div>
+                  </dl>
+                  <div class="exp-block">
+                    <div class="exp-label">Skills gained</div>
+                    <ul class="exp-points">
+                      <li>Operating computers, software, and field equipment accurately</li>
+                      <li>Monitoring systems and resolving technical issues quickly during events</li>
+                      <li>Friendly customer service and clear guidance for guests</li>
+                    </ul>
+                  </div>
+                  <div class="exp-block">
+                    <div class="exp-label">Description</div>
+                    <p class="exp-desc">I operated the computers, cameras, printers, and photo software for photobooths at events ranging from corporate functions to weddings.</p>
+                  </div>
+                </article>
+
+                <article class="exp-job" id="exp-p1" role="tabpanel" aria-labelledby="exp-t1">
+                  <img class="exp-logo" data-logo="indomarco" alt="PT Indomarco Prismatama logo" />
+                  <div class="exp-head">
+                    <h3 class="exp-company">
+                      PT Indomarco Prismatama
+                      <small>Head Office Indomaret</small>
+                    </h3>
+                    <div class="exp-period"><span>Aug 2026 – Present</span></div>
+                  </div>
+                  <!-- mulai 30 Agustus, jadi hitungan bulan dimulai dari September -->
+                  <!-- data-start / data-end: format TAHUN-BULAN, mis. 2025-12. Masih bekerja di sana? isi data-end="now" -->
+                  <div class="exp-span" data-start="2026-09" data-end="now">
+                    <div class="exp-num" hidden><b>0</b><span>months</span></div>
+                    <canvas class="exp-ruler"></canvas>
+                  </div>
+                  <dl class="exp-meta">
+                    <div>
+                      <dt>Department</dt>
+                      <dd>Strategic Analyst</dd>
+                    </div>
+                    <div>
+                      <dt>Role</dt>
+                      <dd>Report &amp; Data Analyst</dd>
+                    </div>
+                  </dl>
+                  <div class="exp-block">
+                    <div class="exp-label">Skills gained</div>
+                    <div class="exp-slot">
+                      <span class="exp-chip">Excel</span>
+                      <span class="exp-chip">Power Query</span>
+                      <span class="exp-chip">Python</span>
+                      <span class="exp-chip">Automation</span>
+                      <span class="exp-chip">Coding</span>
+                      <span class="exp-chip">Critical Thinking</span>
+                      <span class="exp-chip">Strategic Thinking</span>
+                    </div>
+                  </div>
+                  <div class="exp-block">
+                    <div class="exp-label">Description</div>
+                    <p class="exp-desc">I work as a report and data analyst, a role that calls for strategic, critical, and long-term thinking. I use Excel, Power Query, Python, and automation in my reporting and analysis.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="wrap">
+          <div class="sec-head"><h2>Education</h2></div>
+          <ol class="edu" id="edu">
+            <li class="edu-item">
+              <div class="edu-mark"><h3>High School</h3><p class="edu-year">2023 - 2026</p></div>
+              <img class="edu-logo" src="img/sma-58.webp" alt="SMA 58 Jakarta logo" width="172" height="216" loading="lazy" />
+              <div class="edu-head">
+                <p class="edu-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Jl. Raya Ciracas No. 2, Ciracas, East Jakarta</p>
+                <p class="edu-name">SMA 58 Jakarta</p>
+              </div>
+              <div class="edu-info">
+                <ul class="edu-tags">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14Z" /><path d="M6.5 11.8V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.2M22 9.5V15" /></svg>Education</li>
+                  <li><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.3 2.8 2.7L16 9.5" /></svg>Passed</li>
+                </ul>
+                <p class="edu-major">Major: Informatics, Biology, Geography, and Physics</p>
+              </div>
+            </li>
+            <li class="edu-item">
+              <div class="edu-mark"><h3>University</h3><p class="edu-year">2027 - 2030</p></div>
+              <img class="edu-logo" src="img/uph.webp" alt="Pelita Harapan University logo" width="205" height="208" loading="lazy" />
+              <div class="edu-head">
+                <p class="edu-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Lippo Karawaci, Tangerang, Indonesia</p>
+                <p class="edu-name">Pelita Harapan University (UPH)</p>
+              </div>
+              <div class="edu-info">
+                <ul class="edu-tags">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14Z" /><path d="M6.5 11.8V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.2M22 9.5V15" /></svg>Education</li>
+                  <li><i aria-hidden="true"></i>Undergraduate Degree</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.4v.1" /></svg>Upcoming</li>
+                </ul>
+                <p class="edu-major">Major: Information Systems</p>
+                <p class="edu-major">Study Program: Technology &amp; Innovation</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="kontak"
+        ><div class="wrap">
+          <div class="sec-head"
+            ><h2>Contact Me</h2
+            ><p
+              >To discuss a project, data analysis, or working together, please send a message
+              through this form. I will reply by email.</p
+            ><a class="mail" href="mailto:joan86652@gmail.com">joan86652@gmail.com</a></div
+          >
+          <form id="cf" novalidate>
+            <label class="fld"
+              ><span class="fld-l">Full Name</span
+              ><span class="field"
+                ><input
+                  id="cf-name"
+                  name="name"
+                  autocomplete="name"
+                  maxlength="80"
+                  placeholder="Your full name"
+                  required /></span
+            ></label>
+            <label class="fld"
+              ><span class="fld-l">Email Address</span
+              ><span class="field"
+                ><input
+                  id="cf-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  placeholder="name@email.com"
+                  required /></span
+            ></label>
+            <label class="fld fld-area"
+              ><span class="fld-l">Message</span
+              ><span class="field"
+                ><textarea
+                  id="cf-message"
+                  name="message"
+                  rows="5"
+                  maxlength="2000"
+                  placeholder="Describe your needs or questions"
+                  required></textarea></span
+            ></label>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="send-row">
+              <p class="need" id="need" aria-live="polite"
+                ><span class="need-bar" aria-hidden="true"><i></i><i></i><i></i></span
+                ><span id="needText">Fill in all three fields to send a message</span></p
+              >
+              <div class="send-in"
+                ><button class="send mag" type="submit"
+                  ><span class="send-label">Send Message</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true"
+                    ><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" /></svg></button
+              ></div>
+            </div>
+            <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          </form> </div
+      ></section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-main">
+          <div class="foot-id">
+            <svg viewBox="169 242 1259 504" aria-hidden="true"><path d="M436 242H1415Q1105 460 796 630H1428L1235 746H273Q630 570 987 346H392L169 409Q304 330 436 242Z" /></svg>
+            <p><b>Joshua</b><span>Data Analyst &amp; Visual Creator</span></p>
+          </div>
+          <p class="foot-upd" id="updated" hidden
+            ><i aria-hidden="true"></i><span>Last updated<span class="sep">: </span><time></time></span
+          ></p>
+        </div>
+        <div class="foot-end">
+          <p>© 2026 Joshua. Built with plain HTML, CSS, and JavaScript.</p>
+          <a class="foot-top" href="#top"
+            >Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Dock sosial: ikon yang sama dengan di hero, muncul di kiri layar saat halaman di-scroll (lihat js/nav.js) -->
+    <nav class="socials dock" id="dock" aria-label="Contact and social media">
+      <a
+        class="social"
+        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=joan86652@gmail.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Send an email with Gmail"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <path d="m4 7.5 8 6 8-6" /></svg
+      ></a>
+      <a
+        class="social"
+        href="https://www.instagram.com/joanvfxx?stkn=cmkwMTgxcWg1cnpu&amp;utm_source=qr"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none" /></svg
+      ></a>
+      <a
+        class="social"
+        href="https://github.com/joanwuhuu-cmyk"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+          /></svg
+      ></a>
+    </nav>
+
+    <dialog id="pal" aria-label="Quick menu">
+      <input
+        id="q"
+        placeholder="Type a command or destination…"
+        autocomplete="off"
+        aria-label="Search commands"
+      />
+      <ul id="cmds" role="listbox"></ul>
+    </dialog>
+
+    <script src="js/smooth-scroll.js"></script>
+    <!-- Urutan penting: core.js harus lebih dulu, scroll-fx.js setelah semua sections -->
+    <script src="js/core.js"></script>
+    <script src="js/sections/hero.js"></script>
+    <script src="js/sections/projects.js"></script>
+    <script src="js/sections/about.js"></script>
+    <script src="js/sections/education.js"></script>
+    <script src="js/sections/experience.js"></script>
+    <script src="js/sections/contact.js"></script>
+    <script src="js/effects/scroll-fx.js"></script>
+    <script src="js/effects/cursor.js"></script>
+    <script src="js/effects/reveal.js"></script>
+    <script src="js/effects/scrollbar.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/palette.js"></script>
+    <script src="js/footer.js"></script>
+  </body>
+</html>

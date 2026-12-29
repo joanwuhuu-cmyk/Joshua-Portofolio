@@ -1,0 +1,146 @@
+/* Kursor khusus dan efeknya */
+
+/* ===== kursor: bentuknya kursor asli browser (tanpa jeda), #cur hanya cahaya di sekitarnya ===== */
+html {
+  cursor: var(--cur);
+}
+a[href] {
+  cursor: var(--cur-link);
+}
+a.btn,
+a.social {
+  cursor: var(--cur-btn);
+}
+input,
+textarea,
+.fld,
+#aboutDesc p {
+  cursor: var(--cur-text);
+}
+:disabled {
+  cursor: var(--cur-no);
+}
+#scroll-lens:hover,
+#scroll-lens.is-dragging {
+  background: var(--accent);
+}
+#cur,
+#cur i,
+.cur-rip,
+.cur-rip i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+#cur,
+.cur-rip {
+  position: fixed;
+  z-index: 90;
+  width: 0;
+  height: 0;
+}
+#cur {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+#cur.on {
+  opacity: 1;
+}
+/* titik tengah cahaya = badan panah, sedikit di kanan bawah ujungnya */
+.cur-halo,
+.cur-disc,
+.cur-ring {
+  border-radius: 50%;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cur-halo {
+  width: 84px;
+  height: 84px;
+  margin: -33px 0 0 -34px;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--accent) 80%, transparent),
+    color-mix(in srgb, var(--accent) 26%, transparent) 45%,
+    transparent
+  );
+  opacity: 0.3;
+  transform: scale(0.7);
+}
+.cur-disc {
+  width: 46px;
+  height: 46px;
+  margin: -14px 0 0 -15px;
+  background: color-mix(in srgb, var(--accent) 42%, transparent);
+  opacity: 0;
+  transform: scale(0.5);
+}
+.cur-ring {
+  width: 64px;
+  height: 64px;
+  margin: -23px 0 0 -24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent);
+  opacity: 0;
+  transform: scale(1.5);
+}
+.cur-ring + .cur-ring {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  transform: scale(1.9);
+}
+.cur-trail {
+  width: 92px;
+  height: 26px;
+  margin-top: -13px;
+  opacity: 0;
+  transform-origin: 0 50%;
+}
+.cur-trail::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 85%, transparent), transparent);
+  clip-path: polygon(0 50%, 10% 0, 100% 42%, 62% 56%, 82% 72%, 10% 100%);
+}
+#cur[data-s='btn'] .cur-halo,
+#cur[data-s='mag'] .cur-halo,
+#cur[data-s='card'] .cur-halo,
+#cur[data-s='link'] .cur-halo {
+  opacity: 0.85;
+  transform: none;
+}
+#cur[data-s='mag'] .cur-ring {
+  opacity: 1;
+  transform: none;
+}
+#cur[data-s='mag'] .cur-ring + .cur-ring {
+  transform: scale(1.4);
+}
+#cur[data-s='text'] .cur-halo,
+#cur[data-s='no'] .cur-halo {
+  opacity: 0;
+}
+#cur.down .cur-disc {
+  opacity: 1;
+  transform: none;
+}
+#cur[data-s='text'] .cur-disc,
+#cur[data-s='no'] .cur-disc {
+  opacity: 0;
+}
+.cur-rip i {
+  width: 76px;
+  height: 76px;
+  margin: -29px 0 0 -30px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+@media (hover: none) {
+  #cur,
+  .cur-rip {
+    display: none;
+  }
+}

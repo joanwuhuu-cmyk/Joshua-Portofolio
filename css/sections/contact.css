@@ -1,0 +1,434 @@
+/* Hubungi Saya: teks dan formulir */
+
+form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+}
+label {
+  font-weight: 600;
+  display: grid;
+  gap: 0.35rem;
+}
+input,
+textarea {
+  font: inherit;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2);
+  color: var(--ink);
+}
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+.msg {
+  min-height: 1.5rem;
+  font-weight: 500;
+}
+.msg.ok {
+  color: #35d07f;
+}
+.msg.err {
+  color: var(--warn);
+}
+input,
+textarea {
+  background: var(--glass);
+  border: 1px solid var(--glass-line-strong);
+}
+@media (hover: none) {
+ /* pointer glow layer is unused on touch */
+  input,
+  textarea {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+#cf {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 36rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#cf .fld {
+  display: grid;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+#cf .fld-l {
+  font-size: 0.98rem;
+}
+
+/* input tanpa latar sendiri: isi, garis tepi, dan cincin fokus ada di .field */
+#cf .field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.55;
+  caret-color: var(--accent);
+}
+#cf .field textarea {
+  min-height: 9rem;
+  max-height: 22rem;
+  resize: none;
+  overflow-y: auto;
+}
+#cf .field ::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#cf .field input:-webkit-autofill,
+#cf .field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 99999s ease-out;
+}
+@media (max-width: 760px) {
+  #cf {
+    gap: 1.25rem;
+  }
+  #cf .send-row .send {
+    width: 100%;
+  }
+}
+#cf .send-row {
+  display: flex;
+}
+#cf .send {
+  min-height: 48px;
+  padding: 0.8rem 2rem;
+}
+#cf .send:disabled {
+  cursor: var(--cur-no);
+  opacity: 0.6;
+}
+#cf .field {
+  display: block;
+  border: 1px solid var(--glass-line-strong);
+  border-radius: 12px;
+  background: var(--glass);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+#cf .field:hover {
+  background: rgba(255, 255, 255, 0.075);
+}
+#cf .field:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+#cf .field.bad {
+  border-color: var(--warn);
+}
+#cf .field.bad:focus-within {
+  box-shadow: 0 0 0 2px var(--warn);
+}
+@media (max-width: 760px) {
+  /* kontak */
+  #kontak .sec-head {
+    margin-bottom: 1rem;
+  }
+  #cf {
+    gap: 0.9rem;
+  }
+  #cf .fld {
+    gap: 0.35rem;
+  }
+  #cf .fld-l {
+    font-size: 0.92rem;
+  }
+  #cf .field :is(input, textarea) {
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+  }
+  #cf .field textarea {
+    min-height: 7rem;
+  }
+  #cf .send {
+    padding: 0.6rem 1.5rem;
+  }
+}
+
+/* ===== Hubungi Saya ===== */
+#kontak .sec-head {
+  display: block;
+  margin: 0;
+}
+#kontak .sec-head h2 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+#kontak .sec-head p {
+  max-width: 24rem;
+  margin-top: 1.4rem;
+  font-size: 1.05rem;
+}
+.mail {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding-block: 0.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 2rem 2px;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mail:hover,
+.mail:focus-visible {
+  background-size: 100% 2px;
+}
+#cf {
+  gap: 1rem;
+  max-width: none;
+  margin-top: 2rem;
+  padding: clamp(1rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 70% at 100% 0, color-mix(in srgb, var(--accent) 13%, transparent), transparent),
+    var(--glass);
+}
+@media (min-width: 900px) {
+  #kontak .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  #cf {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0;
+  }
+  #cf .fld-area,
+  #cf .send-row,
+  #cf .msg {
+    grid-column: 1 / -1;
+  }
+}
+/* label duduk di dalam kolom, lalu mengecil ke atas begitu kolom dipakai */
+#cf .fld {
+  position: relative;
+  display: block;
+}
+#cf .fld-l {
+  position: absolute;
+  left: 1.1rem;
+  top: 0.55rem;
+  z-index: 1;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+#cf .fld:has(:placeholder-shown:not(:focus)) .fld-l {
+  color: var(--ink);
+  transform: translateY(0.62rem) scale(1.24);
+}
+#cf .fld:focus-within .fld-l {
+  color: var(--accent-text);
+}
+#cf .fld:has(.bad) .fld-l {
+  color: var(--warn);
+}
+#cf .field {
+  position: relative;
+  overflow: hidden;
+  padding-top: 1.6rem;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+#cf .field :is(input, textarea) {
+  padding: 0.1rem 2.6rem 0.65rem 1.1rem;
+  border-radius: 0;
+}
+#cf .field textarea {
+  min-height: 9.5rem;
+}
+#cf .field ::placeholder {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#cf .field :focus::placeholder {
+  opacity: 1;
+}
+/* garis merah tergambar dari kiri, sama seperti menu dan judul */
+#cf .field::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cf .field:focus-within::after,
+#cf .field.ok::after {
+  transform: none;
+}
+#cf .field:focus-within {
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 1px var(--accent-text);
+}
+#cf .field.bad,
+#cf .field.bad:focus-within {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 1px var(--warn);
+}
+#cf .field.bad::after {
+  background: var(--warn);
+}
+/* centang: kolom sudah terisi benar */
+#cf .field::before {
+  content: '';
+  position: absolute;
+  right: 1.2rem;
+  top: 1.05rem;
+  width: 0.42rem;
+  height: 0.8rem;
+  border: solid var(--accent-text);
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.3);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#cf .field.ok::before {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+/* petunjuk dan tombol menempati tempat yang sama, jadi halaman tidak bergeser saat bertukar */
+#cf .send-row {
+  display: grid;
+  align-items: center;
+  min-height: 52px;
+}
+#cf .need,
+#cf .send-in {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+#cf .need {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.need-bar {
+  display: flex;
+  gap: 4px;
+}
+.need-bar i {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--glass-line-strong);
+  transition: background-color 0.3s ease;
+}
+#cf:not([data-n='0']) .need-bar i:first-child,
+#cf:is([data-n='2'], [data-n='3']) .need-bar i:nth-child(2),
+#cf[data-n='3'] .need-bar i {
+  background: var(--accent);
+}
+#cf:not(.ready) .send-in,
+#cf.ready .need {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 0s, 0.3s;
+}
+#cf:not(.ready) .send-in {
+  transform: translate3d(0, 14px, 0) scale(0.97);
+}
+@media (scripting: none) {
+  #cf:not(.ready) .send-in {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  #cf .need {
+    display: none;
+  }
+}
+#cf.ready .need {
+  transform: translate3d(0, -10px, 0);
+}
+#cf .send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0.8rem 1.8rem;
+}
+#cf .send svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+#cf .send:hover:not(:disabled) svg {
+  transform: translate3d(3px, -3px, 0);
+}
+#cf .send.busy svg {
+  opacity: 0;
+  transform: translate3d(26px, -26px, 0);
+}
+#cf .msg:empty {
+  position: absolute; /* kosong: tidak ikut memakan jarak di bawah tombol */
+}
+@media (max-width: 760px) {
+  #kontak .sec-head p {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+  .mail {
+    margin-top: 0.6rem;
+    padding-block: 0.6rem;
+  }
+  #cf {
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+    border-radius: 16px;
+  }
+  #cf .field textarea {
+    min-height: 7rem;
+  }
+}
