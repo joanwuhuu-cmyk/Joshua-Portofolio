@@ -1,0 +1,518 @@
+/* About Me: foto, deskripsi, kartu skill */
+
+/* ===== ABOUT ME ===== */
+#tentang .sec-head {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+#tentang .sec-head p {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-wrap: balance;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 3.25rem);
+  align-items: start;
+  max-width: 940px;
+  margin: 0 auto;
+}
+.about-visual {
+  position: sticky;
+  top: 96px;
+  isolation: isolate;
+  margin: 0;
+}
+.about-visual::before {
+  content: '';
+  position: absolute;
+  inset: -14% -22%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side at 26% 28%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%),
+    radial-gradient(closest-side at 76% 74%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%);
+}
+.photo-frame {
+  padding: 14px;
+  border-radius: 30px;
+}
+.photo-slot {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--bg2);
+  color: rgba(255, 255, 255, 0.85);
+  font: 800 5rem var(--display);
+}
+.photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-visual figcaption {
+  margin-top: 0.9rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.skill-title {
+  font: 700 1.3rem var(--display);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.1rem;
+}
+.skill-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.skill-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--line) 86%, transparent);
+  border-radius: 15px;
+}
+.skill-card h4 {
+  font: 700 1rem/1.25 var(--display);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+.skill-card p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.skill-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.7rem;
+}
+.js .skill-card,
+.js .photo-frame {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .skill-card.is-visible,
+.js .photo-frame.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.js .skill-card.revealed {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+.js .skill-card.revealed:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-visual {
+    position: static;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .skill-card,
+  .js .photo-frame {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.about-grid {
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+}
+.about-left {
+  align-self: stretch;
+  min-width: 0;
+}
+.about-photo {
+  position: sticky;
+  top: 96px;
+  z-index: 2;
+}
+.about-photo::before {
+  content: '';
+  position: absolute;
+  inset: -14% -22%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side at 26% 28%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 72%),
+    radial-gradient(closest-side at 76% 74%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 72%);
+}
+.photo-shadow {
+  position: absolute;
+  inset: 8% 6% -3%;
+  z-index: -1;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.6);
+  filter: blur(30px);
+  opacity: 0;
+  pointer-events: none;
+}
+.about-desc {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.about-desc p {
+  transform-origin: 50% 0;
+}
+.about-desc p + p {
+  margin-top: 1.1rem;
+}
+.about-desc strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .about-photo {
+    position: static;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .about-desc {
+    max-width: 520px;
+    margin: 1.25rem auto 0;
+  }
+}
+@media (hover: none) {
+  .js .skill-card.revealed:hover {
+    transform: none;
+  }
+  .js .skill-card.revealed:hover {
+    border-color: color-mix(in srgb, var(--line) 86%, transparent);
+  }
+}
+@media (max-width: 760px) {
+  /* about: the v10 two-column rule overrode the earlier single-column rule, which made the page wider than the screen */
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-photo {
+    position: relative;
+    top: auto;
+    max-width: min(100%, 280px);
+  } /* relative (not static) so the glow ::before anchors to the photo instead of the page */
+  .about-photo::before {
+    inset: -10% -7%;
+  }
+  .skill-card {
+    padding: 14px;
+    column-gap: 12px;
+    row-gap: 0.5rem;
+    align-items: center;
+  }
+  .skill-card > div {
+    display: contents;
+  }
+  .skill-card h4 {
+    margin: 0;
+  }
+  .skill-card p,
+  .skill-card .skill-tools {
+    grid-column: 1/-1;
+  }
+  .skill-card p {
+    font-size: 0.9rem;
+  }
+  .skill-card .skill-tools {
+    margin-top: 0.1rem;
+  }
+}
+
+/* ===== v16: skill cards compact -> open after 2s hover ===== */
+.skill-card {
+  position: relative;
+  width: 100%;
+  align-items: start;
+  cursor: var(--cur-btn);
+}
+.js .skill-card.revealed {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.4s ease;
+}
+.skill-card .skill-tools {
+  margin-top: 0.55rem;
+}
+.skill-card::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.75;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+.skill-card.dwell::after {
+  transform: scaleX(1);
+  transition: transform 1s linear;
+}
+.skill-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-card.open .skill-more {
+  grid-template-rows: 1fr;
+}
+.skill-desc {
+  overflow: hidden;
+  min-height: 0;
+  padding: 16px;
+  margin: -16px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.s-w {
+  display: inline-block;
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 50% 60%;
+}
+.s-char {
+  display: inline-block;
+  transform-origin: 50% 70%;
+}
+ /* animated through WAAPI, which promotes layers only while running */
+.skill-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .skill-card {
+    width: 100%;
+  }
+}
+
+/* ===== v17: per-word reveal, 1s hover on desktop, minimize/maximize button on mobile + tablet ===== */
+.skill-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+ /* desktop: hidden visually, still keyboard-reachable */
+.skill-card:has(.skill-toggle:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.skill-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skill-toggle .i-min,
+.skill-card.open .skill-toggle .i-max {
+  display: none;
+}
+.skill-card.open .skill-toggle .i-min {
+  display: block;
+}
+.skill-more {
+  transition:
+    grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-card.open .skill-more {
+  margin-top: 0.6rem;
+}
+ /* desktop: small gap between the tags and the description */
+@media (max-width: 1024px), (hover: none) {
+  .skill-card {
+    width: 100%;
+    cursor: var(--cur);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 0.5rem;
+    align-items: center;
+    padding: 14px;
+  }
+  .skill-card > .skill-body {
+    display: contents;
+  }
+  .skill-card h4 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .skill-card .skill-tools {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin-top: 0.1rem;
+  }
+  .skill-card .skill-more {
+    grid-column: 1/-1;
+    grid-row: 3;
+    margin-top: -0.5rem;
+    transition:
+      grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .skill-card.open .skill-more {
+    margin-top: 0;
+  }
+  .skill-card.dwell::after {
+    display: none;
+  }
+  .skill-toggle {
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    width: 44px;
+    height: 44px;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    display: grid;
+    place-items: center;
+    margin: 0 -4px 0 0;
+    border-radius: 50%;
+    color: var(--muted);
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    cursor: var(--cur-btn);
+    transition:
+      color 0.2s,
+      transform 0.2s;
+  }
+  .skill-toggle:hover,
+  .skill-toggle:focus-visible {
+    color: var(--accent);
+  }
+  .skill-toggle:active {
+    transform: scale(0.92);
+  }
+}
+/* desktop: tinggi enam kartu disamakan dengan kolom foto + teks di kiri */
+@media (min-width: 1025px) and (hover: hover) {
+  .skill-card {
+    padding-block: 21px;
+  }
+}
+/* selama loncatan, kartu & hover tidak menyala setengah-setengah di tengah jalan */
+html.is-jumping .skill-card {
+  pointer-events: none;
+}
+
+/* --- kartu, chip, kolom isian: kaca tanpa blur --- */
+.skill-card {
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+  background: var(--glass);
+}
+.js .skill-card.revealed:hover,
+.js .skill-card.revealed.open {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: none;
+}
+.photo-frame {
+  padding: 10px;
+  border-radius: 24px;
+}
+.photo-slot {
+  border-radius: 14px;
+}
+@media (hover: none) {
+  .js .skill-card.revealed:hover {
+    border-color: var(--glass-line);
+    background: var(--glass);
+  }
+}
+@media (max-width: 760px) {
+  /* kartu proyek: ikon, judul, tahun sebaris; ringkasan dan tag memakai lebar penuh */
+  .skill-card {
+    border-radius: 14px;
+  }
+
+  /* tentang */
+  #tentang .sec-head {
+    margin-bottom: 1.2rem;
+  }
+  .about-grid {
+    gap: 1.6rem;
+  }
+  .about-photo {
+    max-width: 200px;
+  }
+  .photo-frame {
+    padding: 7px;
+    border-radius: 18px;
+  }
+  .photo-slot {
+    border-radius: 12px;
+  }
+  .about-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .about-desc p + p {
+    margin-top: 0.8rem;
+  }
+  .skill-title {
+    margin-bottom: 0.7rem;
+  }
+  .skill-list {
+    gap: 0.6rem;
+  }
+  .skill-card {
+    row-gap: 0.15rem;
+    column-gap: 10px;
+    padding: 6px 12px 12px;
+  }
+  .skill-card h4 {
+    font-size: 0.95rem;
+  }
+  .skill-card .skill-more {
+    margin-top: 0;
+  }
+  .skill-card.open .skill-more {
+    margin-top: 0.5rem;
+  }
+  .skill-toggle {
+    margin-right: -10px;
+    border: 0;
+    background: none;
+  }
+}
+#tentang h2::after {
+  margin-inline: auto;
+  transform-origin: 50% 50%;
+}

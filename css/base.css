@@ -1,0 +1,225 @@
+/* Dasar: variabel warna, reset, tipografi, tata letak umum */
+:root {
+  --bg: #080606;
+  --bg2: #150e0f;
+  --ink: #f7f2f2;
+  --muted: #b8acad;
+  --line: #2e1d1f;
+  --accent: #dc2626;
+  --accent-text: #ff7676; /* aksen untuk teks kecil: lolos kontras 4.5:1 di atas kaca */
+  --on: #ffffff;
+  --warn: #ffb020; /* galat form: kuning, supaya tidak tertukar dengan merah tema */
+  /* kaca (glassmorphism): isi putih tembus pandang + garis tepi tipis; blur hanya untuk elemen yang dilewati konten */
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --glass-line: rgba(255, 255, 255, 0.13);
+  --glass-line-strong: rgba(255, 255, 255, 0.38);
+  --glass-blur: blur(14px) saturate(1.3);
+  --sh: rgba(0, 0, 0, 0.35);
+  /* bentuk kursor; angka = titik klik, kata terakhir = cadangan kalau gambar tidak didukung. Jangan lebih dari 32px: Chrome membatalkannya di tepi layar */
+  --cur-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 5 24.5 18.5 14.6 20.2 9.3 28Z' stroke='%23080606' stroke-opacity='.75' stroke-width='4'/%3E%3Cpath d='M6 5 24.5 18.5 14.6 20.2 9.3 28Z' fill='%23150e0f' stroke='%23f7f2f2' stroke-width='1.9'/%3E%3C/svg%3E") 6 5;
+  --cur: var(--cur-img), auto;
+  --cur-btn: var(--cur-img), pointer;
+  --cur-grab: var(--cur-img), grab;
+  --cur-grabbing: var(--cur-img), grabbing;
+  --cur-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17V5.7a2.1 2.1 0 0 1 4.2 0V12a2 2 0 0 1 4 .4 2 2 0 0 1 4 .8 1.9 1.9 0 0 1 3.8.6V19.5c0 5-3 8.5-7.8 8.5h-1.5c-3.2 0-5-1.2-6.7-3.7L7.8 19.4c-1.5-2.4 1.3-4.2 2.9-2.5Z' stroke='%23080606' stroke-opacity='.75' stroke-width='4'/%3E%3Cpath d='M12 17V5.7a2.1 2.1 0 0 1 4.2 0V12a2 2 0 0 1 4 .4 2 2 0 0 1 4 .8 1.9 1.9 0 0 1 3.8.6V19.5c0 5-3 8.5-7.8 8.5h-1.5c-3.2 0-5-1.2-6.7-3.7L7.8 19.4c-1.5-2.4 1.3-4.2 2.9-2.5Z' fill='%23150e0f' stroke='%23f7f2f2' stroke-width='1.9'/%3E%3C/svg%3E") 14 4, pointer;
+  --cur-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5h8M16 5v22M12 27h8' stroke='%23080606' stroke-opacity='.75' stroke-width='4'/%3E%3Cpath d='M12 5h8M16 5v22M12 27h8' fill='none' stroke='%23f7f2f2' stroke-width='1.9'/%3E%3C/svg%3E") 16 16, text;
+  --cur-no: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 6a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9 23 23 9' stroke='%23080606' stroke-opacity='.75' stroke-width='4'/%3E%3Cpath d='M16 6a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9 23 23 9' fill='none' stroke='%23f7f2f2' stroke-width='1.9'/%3E%3C/svg%3E") 16 16, not-allowed;
+  color-scheme: dark;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+html.smooth-scroll {
+  scroll-behavior: auto !important;
+}
+ /* js/smooth-scroll.js drives the easing itself while active */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: var(--cur-btn);
+  background: none;
+  border: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  border-top: 1px solid var(--line);
+}
+h2 {
+  font: 700 clamp(1.9rem, 4vw, 2.8rem) / 1.1 var(--display);
+  letter-spacing: -0.025em;
+}
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+.sec-head p {
+  color: var(--muted);
+}
+dt {
+  font-weight: 600;
+  margin-top: 0.9rem;
+}
+dt:first-child {
+  margin-top: 0;
+}
+dd {
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+html {
+  scroll-padding-top: 96px;
+}
+section {
+  border-top: 0;
+}
+.sec-head h2 {
+  letter-spacing: -0.035em;
+}
+.sec-head p {
+  font-size: 0.97rem;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== MOBILE ADAPTATION (phones and small tablets; desktop layout unchanged) ===== */
+:root {
+  --hh: 62px;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a,
+button,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button {
+  touch-action: manipulation;
+}
+@media (max-width: 1024px) {
+  html {
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --hh: 88px;
+  }
+  html {
+    scroll-padding-top: 108px;
+  }
+}
+
+/* ===== scrollbar thumb ===== */
+/* Native track + arrow buttons stay hidden; the custom thumb is the only visible part. Accent tint only on hover and drag; no painted track. */
+html,
+body {
+  scrollbar-width: none !important;
+  scrollbar-color: transparent transparent !important;
+}
+
+/* edge-to-edge (iOS 26 floating bars): page background fills the whole screen, only the CONTENT keeps clear of the notch / status bar / home indicator */
+html {
+  background: var(--bg);
+  transition: background 0.35s;
+  scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px));
+}
+body {
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+}
+ /* oversized on purpose: the glow keeps going BEHIND Safari's bottom/top bars (they are translucent), nothing flat shows there */
+html,
+body {
+  min-height: 100lvh;
+}
+/* backup layer painted by the root itself: even if Safari clips a fixed layer at the toolbar, the area behind the bar is never flat colour */
+html {
+  background-image: radial-gradient(
+      60vmax 40vmax at 85% 100%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60vmax 40vmax at 10% 100%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 70%
+    );
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+@media (hover: none) {
+  body {
+    padding-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== HP: ukuran lebih rapat =====
+   Area sentuh tetap minimal 44px, teks isian tetap 16px (di bawah itu iOS memperbesar halaman sendiri). */
+@media (max-width: 760px) {
+  section {
+    padding: 2.4rem 0;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+}
